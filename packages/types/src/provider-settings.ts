@@ -20,6 +20,7 @@ import {
 	xaiModels,
 	internationalZAiModels,
 	minimaxModels,
+	chatZAiWebModels,
 } from "./providers/index.js"
 
 /**
@@ -120,6 +121,7 @@ export const providerNames = [
 	"vertex",
 	"xai",
 	"zai",
+	"chat-zai-web",
 ] as const
 
 export const providerNamesSchema = z.enum(providerNames)
@@ -359,6 +361,11 @@ const zaiSchema = apiModelIdProviderModelSchema.extend({
 	zaiApiLine: zaiApiLineSchema.optional(),
 })
 
+// chat-zai-web: uses chat.z.ai web interface, no API key required
+const chatZaiWebSchema = apiModelIdProviderModelSchema.extend({
+	chatZaiWebToken: z.string().optional(), // session token (auto-fetched if not set)
+})
+
 const fireworksSchema = apiModelIdProviderModelSchema.extend({
 	fireworksApiKey: z.string().optional(),
 })
@@ -410,6 +417,7 @@ export const providerSettingsSchemaDiscriminated = z.discriminatedUnion("apiProv
 	litellmSchema.merge(z.object({ apiProvider: z.literal("litellm") })),
 	sambaNovaSchema.merge(z.object({ apiProvider: z.literal("sambanova") })),
 	zaiSchema.merge(z.object({ apiProvider: z.literal("zai") })),
+	chatZaiWebSchema.merge(z.object({ apiProvider: z.literal("chat-zai-web") })),
 	fireworksSchema.merge(z.object({ apiProvider: z.literal("fireworks") })),
 	qwenCodeSchema.merge(z.object({ apiProvider: z.literal("qwen-code") })),
 	rooSchema.merge(z.object({ apiProvider: z.literal("roo") })),
@@ -443,6 +451,7 @@ export const providerSettingsSchema = z.object({
 	...litellmSchema.shape,
 	...sambaNovaSchema.shape,
 	...zaiSchema.shape,
+	...chatZaiWebSchema.shape,
 	...fireworksSchema.shape,
 	...qwenCodeSchema.shape,
 	...rooSchema.shape,
@@ -518,6 +527,7 @@ export const modelIdKeysByProvider: Record<TypicalProvider, ModelIdKey> = {
 	litellm: "litellmModelId",
 	sambanova: "apiModelId",
 	zai: "apiModelId",
+	"chat-zai-web": "apiModelId",
 	fireworks: "apiModelId",
 	roo: "apiModelId",
 	"vercel-ai-gateway": "vercelAiGatewayModelId",
@@ -629,6 +639,7 @@ export const MODELS_BY_PROVIDER: Record<
 	},
 	xai: { id: "xai", label: "xAI (Grok)", models: Object.keys(xaiModels) },
 	zai: { id: "zai", label: "Z.ai", models: Object.keys(internationalZAiModels) },
+	"chat-zai-web": { id: "chat-zai-web", label: "Z.ai (Free Web)", models: Object.keys(chatZAiWebModels) },
 	baseten: { id: "baseten", label: "Baseten", models: Object.keys(basetenModels) },
 
 	// Dynamic providers; models pulled from remote APIs.

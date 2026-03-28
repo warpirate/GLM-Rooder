@@ -1,4 +1,5 @@
 export * from "./anthropic.js"
+export * from "./chat-zai-web.js"
 export * from "./baseten.js"
 export * from "./bedrock.js"
 export * from "./deepseek.js"
@@ -46,6 +47,7 @@ import { vscodeLlmDefaultModelId } from "./vscode-llm.js"
 import { xaiDefaultModelId } from "./xai.js"
 import { vercelAiGatewayDefaultModelId } from "./vercel-ai-gateway.js"
 import { internationalZAiDefaultModelId, mainlandZAiDefaultModelId } from "./zai.js"
+import { chatZAiWebDefaultModelId } from "./chat-zai-web.js"
 import { minimaxDefaultModelId } from "./minimax.js"
 
 // Import the ProviderName type from provider-settings to avoid duplication
@@ -85,6 +87,8 @@ export function getProviderDefaultModelId(
 			return minimaxDefaultModelId
 		case "zai":
 			return options?.isChina ? mainlandZAiDefaultModelId : internationalZAiDefaultModelId
+		case "chat-zai-web":
+			return chatZAiWebDefaultModelId
 		case "openai-native":
 			return "gpt-4o" // Based on openai-native patterns
 		case "openai-codex":

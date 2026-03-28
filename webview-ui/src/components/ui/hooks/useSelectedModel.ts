@@ -21,6 +21,7 @@ import {
 	sambaNovaModels,
 	internationalZAiModels,
 	mainlandZAiModels,
+	chatZAiWebModels,
 	fireworksModels,
 	basetenModels,
 	qwenCodeModels,
@@ -252,6 +253,11 @@ function getSelectedModel({
 			const defaultModelId = getProviderDefaultModelId(provider, { isChina })
 			const id = apiConfiguration.apiModelId ?? defaultModelId
 			const info = models[id as keyof typeof models]
+			return { id, info }
+		}
+		case "chat-zai-web": {
+			const id = apiConfiguration.apiModelId ?? getProviderDefaultModelId(provider)
+			const info = chatZAiWebModels[id as keyof typeof chatZAiWebModels]
 			return { id, info }
 		}
 		case "openai-native": {

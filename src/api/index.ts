@@ -28,6 +28,7 @@ import {
 	QwenCodeHandler,
 	SambaNovaHandler,
 	ZAiHandler,
+	ChatZAiWebHandler,
 	FireworksHandler,
 	RooHandler,
 	VercelAiGatewayHandler,
@@ -164,6 +165,8 @@ export function buildApiHandler(configuration: ProviderSettings): ApiHandler {
 			return new SambaNovaHandler(options)
 		case "zai":
 			return new ZAiHandler(options)
+		case "chat-zai-web":
+			return new ChatZAiWebHandler(options)
 		case "fireworks":
 			return new FireworksHandler(options)
 		case "roo":
